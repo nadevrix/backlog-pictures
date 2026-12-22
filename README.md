@@ -3,7 +3,10 @@
 **The film studio inside your Jira backlog.** A Rovo agent reads a launch work item and directs a 3D product video. You watch it in the work item, ask for changes in plain words and export it as MP4.
 
 Built with Atlassian Forge for Codegeist 2026.
-<!-- links -->
+
+**[Watch the demo (2 min)](https://youtu.be/HaSU5mFS2BE)** · **[Install on your Jira site](https://developer.atlassian.com/console/install/6e7842a8-2448-4f27-bfb0-33a9cd77d4c3?signature=AYABeKhZs9bqj6D9ug0QsI2U37sAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB4P9ZpBLFNcLiLGlapEW0TwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGUS6GMRfk%2BqHs%2BvzgIBEIA7TDnIX%2FCBqyN4f9k1S5fIy%2FteEn%2Bai1Obmloy1SCawqiIAuG9IVjEDNGVBlrN%2Bs4alquUJW55rhXqAx0AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFbQfcQ9oZuqYZgCIabLVsUAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM7jwP29S1XvuI6fWSAgEQgDuugAXCEmEIRzDCXNwzOZKSkCXWDDSziEd8QUmzNegpP26kCWOIu9jan6m%2FrX6XQihRNqMx1mKEp%2FsvmAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWGcOpwxP1hR9FM58heQe1EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwB5ecIiWf7%2BLHDzCoCARCAO7Ay0FRxBsPimhGhW6A1Or%2BZRQjIjxW6yU7x83Qy6KA3wPapNPgr0CXQa5HoDHX2YTv%2FY8XlasZCeVv4AgAAAAAMAAAQAAAAAAAAAAAAAAAAAFqs%2F9HcoPKk9QELEyF7DFD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL9jIu0d76Z40nLgBchdXIHrb8%2BXdnPHVvw9NvB%2BCuWK4adlx8WB8Njavph%2BTEvOoyoVgXvgqOO1GOIRLmx7Ygd6c8%3D&product=jira)** · [Devpost](https://devpost.com/software/backlog-pictures)
+
+[![Backlog Pictures playing a launch video inside a Jira work item](docs/panel.jpg)](https://youtu.be/HaSU5mFS2BE)
 
 ## The problem
 
@@ -22,7 +25,7 @@ Backlog Pictures makes the video from the work item itself, and keeps checking i
 
 ## Try it
 
-1. Install the app on a Jira site that has Rovo.
+1. [Install the app](https://developer.atlassian.com/console/install/6e7842a8-2448-4f27-bfb0-33a9cd77d4c3?signature=AYABeKhZs9bqj6D9ug0QsI2U37sAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB4P9ZpBLFNcLiLGlapEW0TwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDGUS6GMRfk%2BqHs%2BvzgIBEIA7TDnIX%2FCBqyN4f9k1S5fIy%2FteEn%2Bai1Obmloy1SCawqiIAuG9IVjEDNGVBlrN%2Bs4alquUJW55rhXqAx0AB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgFbQfcQ9oZuqYZgCIabLVsUAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM7jwP29S1XvuI6fWSAgEQgDuugAXCEmEIRzDCXNwzOZKSkCXWDDSziEd8QUmzNegpP26kCWOIu9jan6m%2FrX6XQihRNqMx1mKEp%2FsvmAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAWGcOpwxP1hR9FM58heQe1EAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwB5ecIiWf7%2BLHDzCoCARCAO7Ay0FRxBsPimhGhW6A1Or%2BZRQjIjxW6yU7x83Qy6KA3wPapNPgr0CXQa5HoDHX2YTv%2FY8XlasZCeVv4AgAAAAAMAAAQAAAAAAAAAAAAAAAAAFqs%2F9HcoPKk9QELEyF7DFD%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL9jIu0d76Z40nLgBchdXIHrb8%2BXdnPHVvw9NvB%2BCuWK4adlx8WB8Njavph%2BTEvOoyoVgXvgqOO1GOIRLmx7Ygd6c8%3D&product=jira) on a Jira site that has Rovo. You need to be an admin of the site.
 2. Open a work item and write a short brief: what the product is, who it is for, its colors, the price and until when. For example:
 
    > Nube is a reusable travel cup for people who drink coffee on the way to work. It keeps drinks hot for 6 hours and does not leak. Launch price is $24 until January 31. Brand colors: deep blue #17406D and warm coral #FF7A59.
@@ -88,6 +91,8 @@ forge install
 ## Limits
 
 - The generated voice speaks English. For other languages, attach a recording, or let the host speak in musical syllables while the caption carries the words. Recordings can last up to 14 seconds and weigh up to 1 MB, or 3.5 MB as WAV. Images can weigh up to 3.5 MB.
+- The review catches prices, numbers and web addresses that are not in the work item. It does not catch an exaggeration written only in words: that is what the approval is for.
+- An approval is a subtask or linked work item whose name mentions approval, sign-off, legal, compliance or brand review. It counts as approved when Jira puts its status in the "done" category, unless the status name is a refusal such as Rejected, Declined, Cancelled or Won't do.
 - Products are models built by the engine, not photos. Rovo can build other shapes from parts.
 - Exporting needs a browser with WebCodecs, such as a current Chrome, Edge or Firefox. If the browser cannot encode H.264 or HEVC, the file is saved as WebM instead of MP4.
 

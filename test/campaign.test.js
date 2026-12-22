@@ -123,3 +123,12 @@ test('an approval closed as rejected does not count as approved', () => {
   assert.equal(c.approvals[0].done, false);
   assert.match(c.pending[0], /Rejected/);
 });
+
+test('refusals in other words and languages are not approvals', () => {
+  for (const name of ['Not approved', 'Withdrawn', "Won't do", 'Rechazado', 'Rejeitado']) {
+    const sub = { key: 'MKT-9', fields: { summary: 'Legal approval of claims', status: { name, statusCategory: { key: 'done' } } } };
+    assert.equal(campaignFrom({ ...issue, fields: { ...issue.fields, subtasks: [sub] } }).approvals[0].done, false, name);
+  }
+  const ok = { key: 'MKT-9', fields: { summary: 'Legal approval of claims', status: { name: 'Complete', statusCategory: { key: 'done' } } } };
+  assert.equal(campaignFrom({ ...issue, fields: { ...issue.fields, subtasks: [ok] } }).approvals[0].done, true);
+});
