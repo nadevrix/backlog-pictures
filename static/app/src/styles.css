@@ -1,0 +1,31 @@
+/* Styles of the issue panel. Colors come from the Atlassian design tokens (--ds-*), so the panel follows the light
+   or dark theme of Jira; the second value is the fallback outside Jira. */
+:root { --text: var(--ds-text, #292a2e); --subtle: var(--ds-text-subtle, #505258); --line: var(--ds-border, #0b120e24); --card: var(--ds-surface-sunken, #f8f8f8); --brand: var(--ds-background-brand-bold, #1868db); --brand-text: var(--ds-text-inverse, #fff); --hover: var(--ds-background-neutral-hovered, #0b120e24); --neutral: var(--ds-background-neutral, #0515240f); --ok: var(--ds-text-success, #4c6b1f); --warn: var(--ds-text-warning, #9e4c00); --bad: var(--ds-text-danger, #ae2e24); }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); font: 14px/20px "Atlassian Sans", ui-sans-serif, -apple-system, "Segoe UI", system-ui, sans-serif; }
+main { display: grid; gap: 12px; padding: 2px; }
+.stage { position: relative; background: #000; border-radius: 6px; overflow: hidden; display: grid; place-items: center; }
+.stage canvas { display: block; max-width: 100%; max-height: 400px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.bar .grow { flex: 1; min-width: 120px; }
+button, select, input { font: inherit; font-weight: 500; color: var(--text); background: var(--neutral); border: 0; border-radius: 4px; height: 32px; padding: 0 12px; cursor: pointer; }
+button:hover:not(:disabled) { background: var(--hover); }
+button.primary { background: var(--brand); color: var(--brand-text); }
+button.primary:hover:not(:disabled) { filter: brightness(.92); }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--ds-border-focused, #4688ec); outline-offset: 2px; }
+.track { display: flex; gap: 2px; height: 32px; position: relative; }
+.track button { height: 100%; min-width: 0; padding: 0 8px; border-radius: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-size: 12px; color: var(--subtle); }
+.track button[aria-current=true] { background: var(--ds-background-selected, #e9f2fe); color: var(--ds-text-selected, #1868db); }
+.head { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--text); pointer-events: none; }
+.time { font-variant-numeric: tabular-nums; color: var(--subtle); font-size: 12px; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+li { display: flex; gap: 8px; align-items: baseline; }
+li b { font-weight: 600; white-space: nowrap; font-size: 12px; }
+.ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.checks { background: var(--card); border-radius: 6px; padding: 12px; }
+h2 { font-size: 16px; line-height: 20px; margin: 0; font-weight: 650; }
+p { margin: 0; color: var(--subtle); max-width: 62ch; }
+.empty { display: grid; gap: 12px; padding: 20px; background: var(--card); border-radius: 6px; justify-items: start; }
+input { background: var(--ds-background-input, #fff); border: 1px solid var(--ds-border-input, #8c8f97); font-weight: 400; cursor: text; min-width: 180px; }
+progress { width: 100%; height: 6px; accent-color: var(--brand); }

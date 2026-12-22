@@ -1,0 +1,128 @@
+# Forge manifest: a Jira issue panel (Custom UI) and a Rovo agent with five actions, all served by src/index.js.
+# No external fetch permissions: the app only talks to Jira and to Forge storage.
+modules:
+  jira:issuePanel:
+    - key: backlog-panel
+      resource: main
+      resolver:
+        function: panel-fn
+      title: Backlog Pictures
+      icon: resource:main;icon.svg
+  rovo:agent:
+    - key: backlog-director
+      name: Backlog Director
+      description: Turns a Jira launch work item into a 3D product video, using the real price and showing which approvals are missing.
+      icon: resource:main;icon.svg
+      prompt: resource:prompts;director.txt
+      conversationStarters:
+        - Make a launch video for this work item
+        - Is this video ready to publish?
+        - Make a vertical version for social media
+      actions:
+        - get-campaign
+        - get-catalog
+        - create-video
+        - change-scene
+        - check-video
+  action:
+    - key: get-campaign
+      name: Read campaign
+      function: get-campaign-fn
+      actionVerb: GET
+      description: Reads the launch work item. Returns the brief, the prices written in it, the due date and which approvals are done or pending. Call this first.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Jira work item key such as MKT-12. Leave empty to use the work item that is open.
+    - key: get-catalog
+      name: See video catalog
+      function: get-catalog-fn
+      actionVerb: GET
+      description: Lists the styles, products, shapes, cameras, motions, music and limits of the 3D engine, with an example recipe.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Jira work item key such as MKT-12. Leave empty to use the work item that is open.
+    - key: create-video
+      name: Create video
+      function: create-video-fn
+      actionVerb: CREATE
+      description: Saves a full video recipe on the work item and returns a written review with problems to fix.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Jira work item key such as MKT-12. Leave empty to use the work item that is open.
+        recipe:
+          title: Recipe
+          type: string
+          required: true
+          description: The full recipe as a JSON string with title, format, style, music, speaker, product, parts, brand and scenes, as in the catalog example.
+    - key: change-scene
+      name: Change scene
+      function: change-scene-fn
+      actionVerb: UPDATE
+      description: Changes one scene of the saved video, or its general settings, and returns a written review.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Jira work item key such as MKT-12. Leave empty to use the work item that is open.
+        scene:
+          title: Scene
+          type: string
+          required: true
+          description: The scene id for seconds, camera, motion, texts, say, voice and image. Or "video" for style, format, music, speaker, product, parts, brand and the full scenes list.
+        change:
+          title: Change
+          type: string
+          required: true
+          description: JSON string with only the fields that change.
+    - key: check-video
+      name: Check video
+      function: check-video-fn
+      actionVerb: GET
+      description: Returns the saved recipe and a written review covering text that does not fit, covers the product, is too fast to read, or a price that differs from the work item.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: false
+          description: Jira work item key such as MKT-12. Leave empty to use the work item that is open.
+  function:
+    - key: panel-fn
+      handler: index.panelHandler
+    - key: get-campaign-fn
+      handler: index.getCampaign
+    - key: get-catalog-fn
+      handler: index.getCatalog
+    - key: create-video-fn
+      handler: index.createVideo
+    - key: change-scene-fn
+      handler: index.changeScene
+    - key: check-video-fn
+      handler: index.checkVideo
+resources:
+  - key: main
+    path: static/app/dist
+  - key: prompts
+    path: resources
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+  content:
+    styles:
+      - unsafe-inline
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/6e7842a8-2448-4f27-bfb0-33a9cd77d4c3

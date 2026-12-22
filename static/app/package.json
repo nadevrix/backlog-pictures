@@ -1,0 +1,21 @@
+{
+  "name": "backlog-panel",
+  "private": true,
+  "description": "Jira issue panel of Backlog Pictures: 3D engine, music, voice and MP4 export in the browser.",
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "sim": "vite --mode sim"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@forge/bridge": "^7.5.1",
+    "mediabunny": "^1.66.8",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}

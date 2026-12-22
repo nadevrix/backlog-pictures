@@ -1,0 +1,17 @@
+{
+  "name": "backlog-pictures",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Backlog Pictures: a Forge app for Jira where a Rovo agent directs a 3D launch video from a work item.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "npm --prefix static/app run build",
+    "sim": "npm --prefix static/app run sim"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/resolver": "^2.0.2"
+  }
+}
