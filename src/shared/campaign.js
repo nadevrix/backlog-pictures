@@ -5,6 +5,8 @@ import { CATALOG, SAMPLE, normalizeRecipe, reviewRecipe } from './recipe.js';
 // A subtask or linked work item counts as an approval when its summary matches ("aprob" covers Spanish and Portuguese).
 const APPROVAL = /approv|sign[- ]?off|legal|compliance|brand review|aprob/i;
 // Prices as written in the brief: a currency symbol or code before the amount, or a code after it.
+// A closed approval is not always a yes: Jira also puts Rejected, Declined or Won't do in its "done" category.
+const REFUSED = /reject|declin|denied|cancel|won.?t|fail|rechaz|deneg/i;
 const MONEY = /(?:[$€£¥]|\b(?:USD|EUR|GBP|Bs\.?)\s?)\s?\d+(?:[.,]\d+)*|\b\d+(?:[.,]\d+)*\s?(?:USD|EUR|GBP|€)/gi;
 
 // Jira descriptions arrive as Atlassian Document Format. Only the text is needed, with a line break after each block.
@@ -24,7 +26,7 @@ export function campaignFrom(issue) {
     ...(f.issuelinks || []).map((l) => l.inwardIssue || l.outwardIssue).filter(Boolean),
   ];
   const approvals = related.filter((r) => APPROVAL.test(r.fields.summary)).map((r) => ({
-    key: r.key, summary: r.fields.summary, status: r.fields.status?.name || 'Unknown', done: r.fields.status?.statusCategory?.key === 'done',
+    key: r.key, summary: r.fields.summary, status: r.fields.status?.name || 'Unknown', done: r.fields.status?.statusCategory?.key === 'done' && !REFUSED.test(r.fields.status?.name || ''),
   }));
   const images = (f.attachment || []).filter((a) => /^image\/(png|jpe?g|webp)$/.test(a.mimeType)).map((a) => a.filename).slice(-30);
   const recordings = (f.attachment || []).filter((a) => /^audio\//.test(a.mimeType)).map((a) => a.filename).slice(-30);

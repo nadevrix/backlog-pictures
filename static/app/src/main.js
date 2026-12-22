@@ -84,11 +84,11 @@ async function media(recipe) {
 // The review under the video: approvals, problems found by the server and a button to let Rovo fix them.
 function checks() {
   const list = el('ul'), add = (tone, label, text) => list.append(el('li', {}, el('b', { className: tone, textContent: label }), el('span', { textContent: text })));
-  for (const a of state.campaign.approvals) add(a.done ? 'ok' : 'warn', a.done ? 'Approved' : 'Pending', `${a.summary} (${a.key})`);
+  for (const a of state.campaign.approvals) add(a.done ? 'ok' : 'warn', a.done ? 'Approved' : 'Pending', `${a.summary} (${a.key}${a.done ? '' : `, ${a.status}`})`);
   if (!state.campaign.approvals.length) add('', 'Approvals', 'None linked. Add a subtask such as "Legal approval" to track one.');
   const problems = state.review.problemsToFix; for (const x of problems) add('bad', 'Fix', x);
   if (state.video.sample) add('', 'Sample', 'An example product. Its texts do not come from this work item.');
-  if (problems.length && !state.video.sample) list.append(el('li', {}, el('button', { textContent: 'Fix with Rovo', onclick: () => ask(`Check the video of ${state.campaign.key} and fix every problem in the review: ${problems.join(' ')}`) })));
+  if (problems.length && !state.video.sample) list.append(el('li', {}, el('button', { textContent: 'Fix with Rovo', onclick: () => ask(`Check the video of ${state.campaign.key} and fix every problem in its review.`) })));
   else if (!state.video.sample) add('ok', 'Checked', 'Texts can be read, and prices, numbers and links match the work item.');
   return el('section', { className: 'checks' }, list);
 }

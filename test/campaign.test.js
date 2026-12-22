@@ -116,3 +116,10 @@ test('changing only the format of the sample keeps it a sample', async () => {
   await editScene(ctx, 'video', JSON.stringify({ style: 'neon' }));
   assert.equal((await panelState(ctx)).video.sample, false);
 });
+
+test('an approval closed as rejected does not count as approved', () => {
+  const refused = { key: 'MKT-9', fields: { summary: 'Legal approval of claims', status: { name: 'Rejected', statusCategory: { key: 'done' } } } };
+  const c = campaignFrom({ ...issue, fields: { ...issue.fields, subtasks: [refused] } });
+  assert.equal(c.approvals[0].done, false);
+  assert.match(c.pending[0], /Rejected/);
+});
